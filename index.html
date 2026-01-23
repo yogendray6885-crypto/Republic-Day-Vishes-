@@ -102,6 +102,15 @@
       -webkit-background-clip:text;
       background-clip:text;
       animation: shimmer 3.5s ease-in-out infinite;
+      text-shadow: 
+        0 0 5px #fff, 
+        0 0 10px #fff, 
+        0 0 20px var(--saffron), 
+        0 0 30px var(--saffron), 
+        0 0 40px var(--green), 
+        0 0 50px var(--green), 
+        0 0 60px #fff, 
+        0 0 75px var(--navy); /* Multi-color neon glow effect */
     }
     @keyframes shimmer{
       0%{background-position:0% 0%}
@@ -412,6 +421,39 @@
       color: var(--navy);
       margin-top: 10px;
     }
+
+    .btn-stop {
+      background: linear-gradient(135deg, #ff0000, #cc0000);
+      color: #fff;
+      margin-top: 5px;
+    }
+
+    /* Responsive adjustments for mobile */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      h1 {
+        font-size: 22px; /* Smaller font on mobile */
+      }
+      h2 {
+        font-size: 14px;
+      }
+      .container {
+        padding: 20px 16px 12px;
+        max-width: 100%;
+      }
+      .btn-row {
+        flex-direction: column; /* Stack buttons on mobile */
+        gap: 10px;
+      }
+      .btn-generate, .btn-share {
+        min-width: 100%; /* Full width on mobile */
+      }
+      .republic-day-image {
+        margin: 12px 0 10px;
+      }
+    }
   </style>
 </head>
 
@@ -431,7 +473,7 @@
     <h1 id="greetingMessage">गणतंत्र दिवस की शुभकामनाएं</h1>
     <h2>भारत माता की जय</h2>
 
-    <img src="1000023939.png" alt="Republic Day" class="republic-day-image" id="mainImage" />
+    <img src="1000023939.png" alt="Republic Day" class="republic-day-image" id="mainImage" loading="lazy" />
 
     <p>अपना नाम लिखें और शेयर करें</p>
 
@@ -459,10 +501,11 @@
     </div>
 
     <button class="btn-patriotic" onclick="playAnthem(); enableSounds();">देशभक्ति संगीत बजाएं</button>
+    <button class="btn-stop" onclick="stopAnthem();">संगीत रोकें</button>
 
     <!-- Integrated Ad Code -->
     <div class="ad-container">
-      <script>
+      <script async>
         atOptions = {
           'key' : 'ac7411ad1c4de0e2a8b62b4fac4711d7',
           'format' : 'iframe',
@@ -471,7 +514,7 @@
           'params' : {}
         };
       </script>
-      <script src="https://www.highperformanceformat.com/ac7411ad1c4de0e2a8b62b4fac4711d7/invoke.js"></script>
+      <script async src="https://www.highperformanceformat.com/ac7411ad1c4de0e2a8b62b4fac4711d7/invoke.js"></script>
     </div>
   </div>
 
@@ -529,7 +572,7 @@
   </div>
 
   <div class="toast" id="toast">Copied!</div>
-  <script>
+<script>
     // greeting from URL
     window.onload = function () {
       const p = new URLSearchParams(location.search);
@@ -540,6 +583,7 @@
       }
       // Start additional effects on load
       startParticles();
+      adjustForDevice(); // Initial device adjustment
     };
 
     // ripple tracking
@@ -569,6 +613,11 @@
 
       // optional auto copy
       if (navigator.clipboard?.writeText) navigator.clipboard.writeText(generatedUrl).catch(()=>{});
+      // Play success sound if enabled
+      if (soundsEnabled) {
+        const successSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3');
+        successSound.play().catch(error => console.error('Success sound error:', error));
+      }
     }
 
     async function shareAny(){
@@ -594,6 +643,11 @@
 
       // 2) Fallback modal share sheet
       openShareSheet(text, generatedUrl);
+      // Play share sound if enabled
+      if (soundsEnabled) {
+        const shareSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-message-pop-alert-2354.mp3');
+        shareSound.play().catch(error => console.error('Share sound error:', error));
+      }
     }
 
     function openShareSheet(text, url){
@@ -635,6 +689,11 @@
         document.execCommand("copy");
         showToast("Copied!");
       }
+      // Play copy sound if enabled
+      if (soundsEnabled) {
+        const copySound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3');
+        copySound.play().catch(error => console.error('Copy sound error:', error));
+      }
     }
 
     // ESC close modal
@@ -642,10 +701,21 @@
       if(e.key === "Escape") closeShare();
     });
 
-    // National Anthem Function with real URL
+    // National Anthem with auto-stop after 60 seconds
+    let anthem = null;
     function playAnthem() {
-      const anthem = new Audio('https://www.navyband.navy.mil/music/anthems/india.mp3');
+      if (anthem) anthem.pause(); // Stop if already playing
+      anthem = new Audio('https://www.navyband.navy.mil/music/anthems/india.mp3');
       anthem.play().catch(error => console.error('Anthem play error:', error));
+      // Auto-stop after 60 seconds
+      setTimeout(stopAnthem, 60000);
+    }
+
+    function stopAnthem() {
+      if (anthem) {
+        anthem.pause();
+        anthem.currentTime = 0; // Reset to start
+      }
     }
 
     // Enable sounds after user interaction
@@ -653,6 +723,19 @@
     function enableSounds() {
       soundsEnabled = true;
     }
+
+    // Device adjustment for performance (mobile/desktop)
+    let isMobile = window.innerWidth <= 768;
+    function adjustForDevice() {
+      isMobile = window.innerWidth <= 768;
+      // Adjust canvas rendering quality
+      const canvases = document.querySelectorAll('canvas');
+      canvases.forEach(canvas => {
+        canvas.style.imageRendering = isMobile ? 'optimizeSpeed' : 'auto';
+      });
+    }
+    // Listen to resize for dynamic adjustment
+    window.addEventListener('resize', adjustForDevice);
   </script>
 
   <!-- Integrated Fireworks Effect Script with Sound -->
@@ -674,8 +757,13 @@
         target: Math.random() * fc.height * 0.4,
         color: `hsl(${Math.random() * 360},100%,60%)`
       });
+      // Play launch sound if enabled
+      if (soundsEnabled) {
+        const launchSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-firework-explosion-in-the-distance-3065.mp3');
+        launchSound.play().catch(error => console.error('Launch sound error:', error));
+      }
     }
-    setInterval(launchRocket, 500); // More frequent launches for more effects
+    setInterval(launchRocket, isMobile ? 700 : 500); // Slower on mobile to reduce lag
 
     /* Explosion with Sound */
     function explode(x, y, color) {
@@ -685,7 +773,8 @@
         explosionSound.play().catch(error => console.error('Sound play error:', error)); // Handle play errors
       }
 
-      for (let i = 0; i < 150; i++) { // More particles
+      const particleCount = isMobile ? 100 : 150; // Fewer particles on mobile
+      for (let i = 0; i < particleCount; i++) { // More particles
         blasts.push({
           x, y,
           vx: (Math.random() - 0.5) * 10, // Faster spread
@@ -733,7 +822,7 @@
       requestAnimationFrame(frontAnim);
     })();
   </script>
-  <!-- Additional Confetti Effect Script -->
+<!-- Additional Confetti Effect Script -->
   <script>
     const confettiCanvas = document.getElementById('confettiCanvas');
     const ctx = confettiCanvas.getContext('2d');
@@ -748,7 +837,8 @@
 
     function createConfetti() {
       const colors = ['#FF9933', '#FFFFFF', '#138808']; // Tricolor
-      for (let i = 0; i < 100; i++) {
+      const count = isMobile ? 50 : 100; // Fewer on mobile
+      for (let i = 0; i < count; i++) {
         confettiParticles.push({
           x: Math.random() * confettiCanvas.width,
           y: Math.random() * confettiCanvas.height - confettiCanvas.height,
@@ -785,6 +875,11 @@
     function triggerConfetti() {
       createConfetti();
       drawConfetti();
+      // Play confetti sound if enabled
+      if (soundsEnabled) {
+        const confettiSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-party-popper-683.mp3');
+        confettiSound.play().catch(error => console.error('Confetti sound error:', error));
+      }
     }
   </script>
 
@@ -812,10 +907,15 @@
         color: colors[Math.floor(Math.random() * 3)],
         life: 200
       });
+      // Play particle sound occasionally if enabled (every 5th particle for less lag)
+      if (soundsEnabled && Math.random() < 0.2) {
+        const particleSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-magic-sparkle-2326.mp3');
+        particleSound.play().catch(error => console.error('Particle sound error:', error));
+      }
     }
 
     function startParticles() {
-      setInterval(createParticle, 100); // Continuous particles
+      setInterval(createParticle, isMobile ? 200 : 100); // Slower on mobile
       animateParticles();
     }
 
