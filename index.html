@@ -1,249 +1,844 @@
+<!-- Part 1: From <!DOCTYPE html> to </head> -->
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#FF9933">
-<title>गणतंत्र दिवस की शुभकामनाएं</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>गणतंत्र दिवस की शुभकामनाएं</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-:root{
-  --saffron:#FF9933;
-  --green:#138808;
-  --white:#ffffff;
-  --blue:#00e5ff;
-  --pink:#ff4fd8;
-  --card:#ffffffee;
-}
+  <style>
+    :root{
+      --saffron:#FF9933;
+      --green:#138808;
+      --navy:#000080;
+      --card:#ffffffee;
+      --shadow: 0 18px 60px rgba(0,0,0,.22);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Poppins,Arial,sans-serif;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      overflow:hidden;
+      background:
+        radial-gradient(1200px 500px at 20% 10%, rgba(255,153,51,.35), transparent 60%),
+        radial-gradient(1200px 500px at 80% 90%, rgba(19,136,8,.30), transparent 60%),
+        linear-gradient(135deg, var(--saffron), #fff, var(--green));
+    }
 
-*{box-sizing:border-box}
+    .bg-overlay{
+      position:fixed; inset:0; pointer-events:none;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.35) 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 30%, rgba(255,255,255,.25) 0 2px, transparent 3px),
+        radial-gradient(circle at 40% 80%, rgba(255,255,255,.22) 0 2px, transparent 3px);
+      background-size: 220px 220px;
+      opacity:.35;
+      animation: drift 14s linear infinite;
+      filter: blur(.2px);
+    }
+    @keyframes drift{
+      0%{transform:translate3d(0,0,0)}
+      50%{transform:translate3d(-20px,15px,0)}
+      100%{transform:translate3d(0,0,0)}
+    }
 
-body{
-  margin:0;
-  font-family:Poppins,Arial;
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:linear-gradient(135deg,var(--saffron),#fff,var(--green));
-}
+    .container{
+      position:relative;
+      max-width:540px;
+      width:100%;
+      text-align:center;
+      padding:30px 26px 22px;
+      border-radius:22px;
+      background:var(--card);
+      box-shadow:var(--shadow);
+      border:1px solid rgba(0,0,128,.25);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+      animation: popIn .6s ease both;
+    }
+    @keyframes popIn{
+      from{opacity:0; transform: translateY(18px) scale(.98)}
+      to{opacity:1; transform: translateY(0) scale(1)}
+    }
 
-/* 🚀 AUTO ADJUST + SMOOTH NEON */
-.neon-auto{
-  font-weight:800;
-  line-height:1.15;
-  font-size:clamp(20px, 5vw, 32px); /* AUTO RESPONSIVE */
-  color:#fff;
-  animation: smoothNeon 6s ease-in-out infinite;
-  will-change: text-shadow;
-}
+    .container:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius:24px;
+      padding:2px;
+      background: linear-gradient(90deg, var(--saffron), #fff, var(--green), var(--saffron));
+      background-size: 300% 100%;
+      animation: borderMove 6s linear infinite;
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+              mask-composite: exclude;
+      opacity:.9;
+      pointer-events:none;
+    }
+    @keyframes borderMove{
+      0%{background-position:0% 0%}
+      100%{background-position:100% 0%}
+    }
 
-@keyframes smoothNeon{
-  0%{
-    text-shadow:
-      0 0 6px var(--saffron),
-      0 0 14px var(--saffron);
-  }
-  25%{
-    text-shadow:
-      0 0 6px var(--white),
-      0 0 14px var(--blue);
-  }
-  50%{
-    text-shadow:
-      0 0 6px var(--green),
-      0 0 16px var(--green);
-  }
-  75%{
-    text-shadow:
-      0 0 6px var(--pink),
-      0 0 16px var(--blue);
-  }
-  100%{
-    text-shadow:
-      0 0 6px var(--saffron),
-      0 0 14px var(--saffron);
-  }
-}
+    h1{
+      margin:0 0 8px;
+      font-size:26px;
+      font-weight:800;
+      letter-spacing:.2px;
+      color:transparent;
+      background: linear-gradient(90deg, var(--navy) 0%, #2d5cff 22%, var(--navy) 44%);
+      background-size: 220% 100%;
+      -webkit-background-clip:text;
+      background-clip:text;
+      animation: shimmer 3.5s ease-in-out infinite;
+    }
+    @keyframes shimmer{
+      0%{background-position:0% 0%}
+      100%{background-position:100% 0%}
+    }
 
-.container{
-  max-width:520px;
-  width:100%;
-  background:var(--card);
-  padding:26px;
-  border-radius:20px;
-  box-shadow:0 18px 50px rgba(0,0,0,.25);
-  text-align:center;
-  position:relative;
-  z-index:2;
-}
+    h2{
+      margin:0;
+      color:var(--saffron);
+      font-size:16px;
+      font-weight:600;
+      opacity:.95;
+    }
 
-h2{
-  margin:8px 0 14px;
-  color:var(--saffron);
-  font-size:clamp(14px, 4vw, 18px);
-}
+    .republic-day-image{
+      width:100%;
+      border-radius:16px;
+      margin:18px 0 14px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.18);
+      outline: 1px solid rgba(0,0,0,.06);
+      animation: float 4.2s ease-in-out infinite;
+      transition: transform .25s ease, filter .25s ease, box-shadow .25s ease;
+      loading: lazy; /* Added for optimization */
+    }
+    .republic-day-image:hover{
+      transform: translateY(-6px) rotate(-.4deg) scale(1.01);
+      filter: saturate(1.12) contrast(1.05);
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    @keyframes float{
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+      100%{transform:translateY(0)}
+    }
 
-img{
-  width:100%;
-  border-radius:16px;
-  box-shadow:0 12px 35px rgba(0,0,0,.25);
-}
+    p{margin:10px 0 12px; color:#222; opacity:.9}
 
-input{
-  width:100%;
-  padding:12px;
-  border-radius:12px;
-  border:2px solid #ddd;
-  font-size:15px;
-}
+    input{
+      width:100%;
+      padding:12px 14px;
+      border-radius:12px;
+      border:2px solid rgba(0,0,0,.12);
+      font-size:16px;
+      margin-bottom:14px;
+      outline:none;
+      transition: box-shadow .2s ease, border-color .2s ease, transform .15s ease;
+      background: rgba(255,255,255,.9);
+    }
+    input:focus{
+      border-color: rgba(0,0,128,.45);
+      box-shadow: 0 0 0 4px rgba(0,0,128,.12);
+      transform: translateY(-1px);
+    }
 
-button{
-  margin-top:12px;
-  padding:12px;
-  border:none;
-  border-radius:12px;
-  font-weight:800;
-  cursor:pointer;
-  width:100%;
-}
+    .btn-row{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
 
-.btn-generate{
-  background:linear-gradient(135deg,#0f7a07,var(--green));
-  color:#fff;
-}
+    button{
+      border:none;
+      padding:12px 16px;
+      border-radius:12px;
+      font-size:15px;
+      cursor:pointer;
+      font-weight:800;
+      transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+      box-shadow: 0 12px 28px rgba(0,0,0,.18);
+      position:relative;
+      overflow:hidden;
+      user-select:none;
+    }
+    button:active{transform: translateY(1px) scale(.99)}
+    button::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(255,255,255,.35), transparent 45%);
+      opacity:0;
+      transition: opacity .35s ease;
+    }
+    button:hover::after{opacity:1}
 
-.btn-share{
-  background:linear-gradient(135deg,#0b2a4a,#000080);
-  color:#fff;
-}
+    .btn-generate{
+      background: linear-gradient(135deg, #0f7a07, var(--green));
+      color:#fff;
+      min-width: 160px;
+    }
 
-.status{
-  display:none;
-  margin-top:12px;
-  padding:10px;
-  border-radius:10px;
-  background:#e8f1ff;
-  font-size:13px;
-  word-break:break-all;
-}
+    /* SVG-look share button (no WhatsApp text) */
+    .btn-share{
+      background: linear-gradient(135deg, #0b2a4a, var(--navy));
+      color:#fff;
+      min-width: 56px;
+      padding:12px 14px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      animation: softPulse 2.2s ease-in-out infinite;
+    }
+    .btn-share svg{width:20px;height:20px; fill:#fff}
+    @keyframes softPulse{
+      0%,100%{box-shadow: 0 12px 28px rgba(0,0,0,.18)}
+      50%{box-shadow: 0 14px 34px rgba(0,0,0,.24)}
+    }
 
-/* ADS */
-.ad-box{
-  margin-top:18px;
-  display:flex;
-  justify-content:center;
-  min-height:60px;
-}
+    .status{
+      margin-top:12px;
+      display:none;
+      padding:10px 12px;
+      border-radius:12px;
+      background:#e9f5ff;
+      border:1px dashed rgba(0,0,128,.45);
+      color:#0b2a4a;
+      font-size:14px;
+      text-align:left;
+      animation: fadeDown .35s ease both;
+    }
+    @keyframes fadeDown{
+      from{opacity:0; transform: translateY(-6px)}
+      to{opacity:1; transform: translateY(0)}
+    }
+    .status strong{color:var(--navy)}
+    #linkPreview{word-break:break-all}
 
-/* CANVAS */
-canvas{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:1;
-}
-</style>
+    .badge{
+      margin-top:14px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(0,0,128,.06);
+      border: 1px solid rgba(0,0,128,.10);
+      color: rgba(0,0,128,.85);
+      font-size:12px;
+      font-weight:600;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34,197,94,.15);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.25)}
+    }
+
+    /* Share Sheet (Modal) */
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      align-items:flex-end;
+      justify-content:center;
+      background: rgba(0,0,0,.35);
+      padding:18px;
+      z-index:100;
+    }
+    .modal.open{display:flex; animation: modalFade .18s ease both;}
+    @keyframes modalFade{from{opacity:0} to{opacity:1}}
+
+    .sheet{
+      width:min(560px, 100%);
+      background: rgba(255,255,255,.96);
+      border-radius:18px;
+      box-shadow: 0 25px 70px rgba(0,0,0,.35);
+      border:1px solid rgba(0,0,0,.08);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+      transform: translateY(18px);
+      animation: sheetUp .22s ease both;
+    }
+    @keyframes sheetUp{to{transform: translateY(0)}}
+
+    .sheet-head{
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom:1px solid rgba(0,0,0,.08);
+    }
+    .sheet-title{
+      font-weight:800;
+      color: var(--navy);
+    }
+    .close-btn{
+      border:none;
+      background: rgba(0,0,0,.06);
+      width:38px;height:38px;
+      border-radius:12px;
+      cursor:pointer;
+      box-shadow:none;
+      padding:0;
+      display:grid;
+      place-items:center;
+    }
+    .close-btn svg{width:18px;height:18px; fill:#111}
+
+    .sheet-body{padding:14px 16px 16px}
+    .share-grid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:10px;
+    }
+    @media (max-width:420px){
+      .share-grid{grid-template-columns: repeat(3, minmax(0,1fr));}
+    }
+
+    .share-item{
+      text-decoration:none;
+      color:#111;
+      border:1px solid rgba(0,0,0,.08);
+      border-radius:14px;
+      padding:12px 10px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      background:#fff;
+      transition: transform .15s ease, box-shadow .2s ease;
+    }
+    .share-item:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0,0,0,.12);
+    }
+    .share-item svg{width:22px;height:22px}
+    .share-item span{font-size:12px; font-weight:700; opacity:.9}
+
+    .copy-row{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .copy-row input{
+      margin:0;
+      flex:1;
+      font-size:13px;
+      padding:10px 12px;
+      border-radius:12px;
+    }
+    .btn-copy{
+      background: linear-gradient(135deg, #111827, #334155);
+      color:#fff;
+      box-shadow: 0 12px 28px rgba(0,0,0,.16);
+      padding:11px 14px;
+      border-radius:12px;
+      font-weight:800;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:92px;
+      transform:translateX(-50%);
+      background: rgba(17,24,39,.92);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+      display:none;
+      z-index:200;
+      box-shadow: 0 16px 40px rgba(0,0,0,.25);
+    }
+    .toast.show{display:block; animation: toastIn .18s ease both;}
+    @keyframes toastIn{from{opacity:0; transform:translateX(-50%) translateY(6px)} to{opacity:1; transform:translateX(-50%) translateY(0)}}
+
+    /* Ad container style */
+    .ad-container {
+      margin-top: 20px;
+      text-align: center;
+      z-index: 10; /* Ads ke upar rakhne के लिए */
+      width: 100%;
+      overflow: auto; /* For small screens */
+    }
+
+    /* Additional Effects Styles */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 9;
+      pointer-events: none;
+    }
+
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 7;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .btn-patriotic {
+      background: linear-gradient(135deg, var(--saffron), #fff, var(--green));
+      color: var(--navy);
+      margin-top: 10px;
+    }
+
+    .btn-stop {
+      background: linear-gradient(135deg, #ff0000, #cc0000);
+      color: #fff;
+      margin-top: 5px;
+    }
+
+    /* Additional media queries for better responsiveness */
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px 16px 16px;
+        max-width: 100%;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      h2 {
+        font-size: 14px;
+      }
+      p {
+        font-size: 14px;
+      }
+      input {
+        font-size: 14px;
+      }
+      button {
+        font-size: 14px;
+        padding: 10px 14px;
+      }
+      .btn-generate {
+        min-width: 140px;
+      }
+      .share-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .status {
+        font-size: 13px;
+      }
+      .badge {
+        font-size: 11px;
+      }
+      .share-item span {
+        font-size: 11px;
+      }
+      .copy-row input {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 320px) {
+      .container {
+        padding: 15px 12px 12px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .btn-row {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
 </head>
+<!-- Part 2: From <body> to </html> -->
+
 <body>
+  <div class="bg-overlay"></div>
 
-<canvas id="confettiCanvas"></canvas>
+  <!-- Additional Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
 
-<div class="container">
-  <div id="greeting" class="neon-auto">
-    🇮🇳 गणतंत्र दिवस की शुभकामनाएं 🇮🇳
+  <!-- Additional Particle Canvas for Tricolor Effect -->
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="container">
+    <h1 id="greetingMessage">गणतंत्र दिवस की शुभकामनाएं</h1>
+    <h2>भारत माता की जय</h2>
+
+    <img src="1000023939.png" alt="Republic Day" class="republic-day-image" id="mainImage" loading="lazy" />
+
+    <p>अपना नाम लिखें और शेयर करें</p>
+
+    <input type="text" id="nameInput" placeholder="अपना नाम लिखें" />
+
+    <div class="btn-row">
+      <button class="btn-generate" onclick="generateLink(); triggerConfetti(); enableSounds();">लिंक बनाएं</button>
+
+      <!-- SVG look share button -->
+      <button class="btn-share" onclick="shareAny(); triggerConfetti(); enableSounds();" aria-label="Share">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7a3.27 3.27 0 0 0 0-1.39l7-4.11A2.99 2.99 0 1 0 14 5a3 3 0 0 0 .05.53l-7 4.11a3 3 0 0 0 0 4.72l7.13 4.18c-.03.17-.05.34-.05.52a3 3 0 1 0 3-3z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="status" id="statusBox">
+      <div><strong>Ready:</strong> आपका लिंक बन गया है। Share बटन दबाएं।</div>
+      <div style="margin-top:6px; font-size:12px; opacity:.85" id="linkPreview"></div>
+    </div>
+
+    <div class="badge">
+      <span class="dot"></span>
+      Live • Multi Share Enabled
+    </div>
+
+    <button class="btn-patriotic" onclick="playAnthem(); enableSounds();">देशभक्ति संगीत बजाएं</button>
+    <button class="btn-stop" onclick="stopAnthem();">संगीत रोकें</button>
+
+    <!-- Integrated Ad Code -->
+    <div class="ad-container">
+      <script>
+        atOptions = {
+          'key' : 'ac7411ad1c4de0e2a8b62b4fac4711d7',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+      </script>
+      <script async src="https://www.highperformanceformat.com/ac7411ad1c4de0e2a8b62b4fac4711d7/invoke.js"></script>
+      <div id="container-ac7411ad1c4de0e2a8b62b4fac4711d7"></div>
+    </div>
   </div>
 
-  <h2>भारत माता की जय</h2>
+  <!-- Share Sheet Modal -->
+  <div class="modal" id="shareModal" onclick="closeShareIfBackdrop(event)">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Share Sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">Share</div>
+        <button class="close-btn" onclick="closeShare()" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.29 19.71 2.88 18.3 9.17 12 2.88 5.71 4.29 4.29l6.3 6.3 6.29-6.3z"/></svg>
+        </button>
+      </div>
 
-  <img src="1000023939.png" alt="Republic Day">
+      <div class="sheet-body">
+        <div class="share-grid">
+          <!-- WhatsApp -->
+          <a class="share-item" id="shareWA" target="_blank" rel="noopener">
+            <svg viewBox="0 0 32 32" aria-hidden="true" fill="#1ebe57">
+              <path d="M19.11 17.45c-.28-.14-1.65-.81-1.9-.9-.25-.1-.43-.14-.61.14-.18.28-.7.9-.86 1.09-.16.19-.31.21-.59.07-.28-.14-1.17-.43-2.24-1.37-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.12-.12.28-.31.42-.47.14-.16.18-.28.28-.47.09-.19.05-.35-.02-.5-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.47.07-.71.35-.25.28-.93.91-.93 2.22 0 1.31.96 2.57 1.09 2.75.14.19 1.88 2.87 4.56 4.03.64.28 1.14.44 1.53.56.64.2 1.22.17 1.68.1.51-.08 1.65-.67 1.88-1.32.23-.65.23-1.2.16-1.32-.07-.12-.25-.19-.53-.33zM16.02 26.9h-.01c-1.75 0-3.46-.47-4.97-1.35l-.36-.21-3.5.92.93-3.41-.24-.35a10.82 10.82 0 0 1-1.66-5.75c0-5.96 4.86-10.82 10.83-10.82 2.89 0 5.61 1.12 7.65 3.16a10.74 10.74 0 0 1 3.17 7.66c0 5.96-4.86 10.82-10.84 10.82zm9.26-20.1A13.01 13.01 0 0 0 16.02 3C8.94 3 3.17 8.77 3.17 15.85c0 2.27.6 4.49 1.75 6.44L3 29l6.87-1.8a12.81 12.81 0 0 0 6.15 1.57h.01c7.08 0 12.85-5.77 12.85-12.85 0-3.43-1.33-6.65-3.6-9.12z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
 
-  <p>अपना नाम लिखें</p>
-  <input id="nameInput" placeholder="आपका नाम">
+          <!-- Telegram -->
+          <a class="share-item" id="shareTG" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="#229ED9">
+              <path d="M9.04 15.44 8.86 19c.34 0 .49-.15.67-.33l1.61-1.55 3.34 2.44c.61.34 1.05.16 1.2-.56l2.18-10.2h0c.18-.86-.31-1.2-.9-.98L4.2 11.3c-.84.33-.83.8-.15 1.01l3.7 1.16 8.59-5.42c.4-.25.77-.11.47.14"/>
+            </svg>
+            <span>Telegram</span>
+          </a>
 
-  <button class="btn-generate" onclick="generateLink()">लिंक बनाएं</button>
-  <button class="btn-share" onclick="shareNow()">Share</button>
+          <!-- Facebook -->
+          <a class="share-item" id="shareFB" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="#1877F2">
+              <path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-2.9h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4H15.3c-1.2 0-1.6.8-1.6 1.6v1.9h2.8L16 14.9h-2.3v7A10 10 0 0 0 22 12"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
 
-  <div class="status" id="status"></div>
+          <!-- X (Twitter) -->
+          <a class="share-item" id="shareX" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="#111">
+              <path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.5L6 22H3l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.1 3.9H4.3L17.8 20Z"/>
+            </svg>
+            <span>X</span>
+          </a>
+        </div>
 
-  <div class="ad-box">
-    <script>
-      atOptions={
-        'key':'ac7411ad1c4de0e2a8b62b4fac4711d7',
-        'format':'iframe',
-        'height':60,
-        'width':468,
-        'params':{}
-      };
-    </script>
-    <script src="https://www.highperformanceformat.com/ac7411ad1c4de0e2a8b62b4fac4711d7/invoke.js" async></script>
+        <div class="copy-row">
+          <input id="shareLinkInput" readonly />
+          <button class="btn-copy" onclick="copyLink(); triggerConfetti();">Copy</button>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
 
+  <div class="toast" id="toast">Copied!</div>
 <script>
-let generatedUrl="";
+    // greeting from URL
+    window.onload = function () {
+      const p = new URLSearchParams(location.search);
+      const n = p.get("name");
+      if (n) {
+        document.getElementById("greetingMessage").innerText =
+          decodeURIComponent(n) + " की तरफ से";
+      }
+      // Start additional effects on load
+      startParticles();
+    };
 
-function buildUrl(name){
-  return location.origin + location.pathname + "?name=" + encodeURIComponent(name);
-}
-
-function generateLink(){
-  const name=document.getElementById("nameInput").value.trim();
-  if(!name){ alert("नाम लिखें"); return; }
-  generatedUrl=buildUrl(name);
-  const s=document.getElementById("status");
-  s.style.display="block";
-  s.innerText=generatedUrl;
-  navigator.clipboard?.writeText(generatedUrl);
-  triggerConfetti();
-}
-
-function shareNow(){
-  if(!generatedUrl) generateLink();
-  const text="🇮🇳 गणतंत्र दिवस की शुभकामनाएं\n"+generatedUrl;
-  navigator.share
-    ? navigator.share({text,url:generatedUrl})
-    : window.open("https://wa.me/?text="+encodeURIComponent(text));
-}
-
-window.onload=()=>{
-  const n=new URLSearchParams(location.search).get("name");
-  if(n){
-    document.getElementById("greeting").innerHTML =
-      `<span class="neon-auto">${decodeURIComponent(n)}</span> की तरफ से 🇮🇳`;
-  }
-};
-
-/* LIGHT CONFETTI – NO LAG */
-const c=document.getElementById("confettiCanvas"),ctx=c.getContext("2d");
-c.width=innerWidth; c.height=innerHeight;
-let confetti=[];
-function triggerConfetti(){
-  confetti=[];
-  for(let i=0;i<60;i++){
-    confetti.push({
-      x:Math.random()*c.width,
-      y:-10,
-      r:Math.random()*4+2,
-      d:Math.random()*2+1,
-      c:["#FF9933","#fff","#138808"][Math.floor(Math.random()*3)]
+    // ripple tracking
+    document.addEventListener("mousemove", (e) => {
+      document.querySelectorAll("button").forEach((btn) => {
+        const r = btn.getBoundingClientRect();
+        btn.style.setProperty("--x", (e.clientX - r.left) + "px");
+        btn.style.setProperty("--y", (e.clientY - r.top) + "px");
+      });
     });
-  }
-  animate();
-}
-function animate(){
-  ctx.clearRect(0,0,c.width,c.height);
-  confetti.forEach((p,i)=>{
-    ctx.fillStyle=p.c;
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
-    p.y+=p.d;
-    if(p.y>c.height) confetti.splice(i,1);
-  });
-  if(confetti.length) requestAnimationFrame(animate);
-}
-</script>
 
+    let generatedUrl = "";
+
+    function buildUrlFromName(name){
+      return location.origin + location.pathname + "?name=" + encodeURIComponent(name);
+    }
+
+    function generateLink() {
+      const name = document.getElementById("nameInput").value.trim();
+      if (!name) { alert("नाम लिखें"); return; }
+
+      generatedUrl = buildUrlFromName(name);
+
+      const statusBox = document.getElementById("statusBox");
+      statusBox.style.display = "block";
+      document.getElementById("linkPreview").innerText = generatedUrl;
+
+      // Auto copy to clipboard
+      copyToClipboard(generatedUrl, true);
+    }
+
+    function copyToClipboard(text, isAuto) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(isAuto ? "Automatically Copied!" : "Copied!");
+        }).catch(() => {
+          showToast("Copy failed");
+        });
+      } else {
+        // Fallback method
+        const tempInput = document.createElement("input");
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast(isAuto ? "Automatically Copied!" : "Copied!");
+      }
+    }
+
+    async function shareAny(){
+      const name = document.getElementById("nameInput").value.trim();
+      if (!generatedUrl) {
+        if (!name) { alert("पहले अपना नाम लिखें"); return; }
+        generatedUrl = buildUrlFromName(name);
+        document.getElementById("statusBox").style.display = "block";
+        document.getElementById("linkPreview").innerText = generatedUrl;
+      }
+
+      const text = "🇮🇳 गणतंत्र दिवस की शुभकामनाएं!\n" + generatedUrl;
+
+      // 1) Native share (mobile support)
+      if (navigator.share) {
+        try{
+          await navigator.share({ title:"Republic Day", text, url: generatedUrl });
+          return;
+        }catch(e){
+          // user cancelled -> fallback to modal
+        }
+      }
+
+      // 2) Fallback modal share sheet
+      openShareSheet(text, generatedUrl);
+    }
+
+    function openShareSheet(text, url){
+      // set links
+      document.getElementById("shareWA").href = "https://wa.me/?text=" + encodeURIComponent(text);
+      document.getElementById("shareTG").href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
+      document.getElementById("shareFB").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+      document.getElementById("shareX").href  = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+
+      document.getElementById("shareLinkInput").value = url;
+
+      document.getElementById("shareModal").classList.add("open");
+    }
+
+    function closeShare(){
+      document.getElementById("shareModal").classList.remove("open");
+    }
+
+    function closeShareIfBackdrop(e){
+      if (e.target.id === "shareModal") closeShare();
+    }
+
+    function showToast(msg){
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(()=>t.classList.remove("show"), 1200);
+    }
+
+    function copyLink(){
+      const url = document.getElementById("shareLinkInput").value || generatedUrl;
+      if (!url) return;
+      copyToClipboard(url, false);
+    }
+
+    // ESC close modal
+    document.addEventListener("keydown", (e)=>{
+      if(e.key === "Escape") closeShare();
+    });
+
+    // National Anthem with auto-stop after 60 seconds
+    let anthem = null;
+    function playAnthem() {
+      if (anthem) anthem.pause(); // Stop if already playing
+      anthem = new Audio('https://www.navyband.navy.mil/music/anthems/india.mp3');
+      anthem.play().catch(error => console.error('Anthem play error:', error));
+      // Auto-stop after 60 seconds
+      setTimeout(stopAnthem, 60000);
+    }
+
+    function stopAnthem() {
+      if (anthem) {
+        anthem.pause();
+        anthem.currentTime = 0; // Reset to start
+      }
+    }
+
+    // Enable sounds after user interaction
+    let soundsEnabled = false;
+    function enableSounds() {
+      soundsEnabled = true;
+    }
+  </script>
+
+<!-- Additional Confetti Effect Script -->
+  <script>
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    });
+
+    let confettiParticles = [];
+
+    function createConfetti() {
+      const colors = ['#FF9933', '#FFFFFF', '#138808']; // Tricolor
+      for (let i = 0; i < 50; i++) { // Reduced to 50 for optimization
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+          r: Math.random() * 6 + 1,
+          d: Math.random() * 100 + 50,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10 - 5,
+          tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+          tiltAngle: 0
+        });
+      }
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach((p, i) => {
+        ctx.beginPath();
+        ctx.lineWidth = p.r;
+        ctx.strokeStyle = p.color;
+        ctx.moveTo(p.x + p.tilt + p.r / 4, p.y);
+        ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 4);
+        ctx.stroke();
+
+        p.tiltAngle += p.tiltAngleIncremental;
+        p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+        p.tilt = Math.sin(p.tiltAngle - i / 3) * 15;
+
+        if (p.y > confettiCanvas.height) confettiParticles.splice(i, 1);
+      });
+
+      if (confettiParticles.length > 0) requestAnimationFrame(drawConfetti);
+    }
+
+    function triggerConfetti() {
+      createConfetti();
+      drawConfetti();
+    }
+  </script>
+
+  <!-- Additional Particle Effect Script (Tricolor Falling Particles) -->
+  <script>
+    const particleCanvas = document.getElementById('particleCanvas');
+    const pctx = particleCanvas.getContext('2d');
+    particleCanvas.width = window.innerWidth;
+    particleCanvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+      particleCanvas.width = window.innerWidth;
+      particleCanvas.height = window.innerHeight;
+    });
+
+    let particles = [];
+
+    function createParticle() {
+      const colors = ['#FF9933', '#FFFFFF', '#138808']; // Tricolor
+      particles.push({
+        x: Math.random() * particleCanvas.width,
+        y: 0,
+        vx: (Math.random() - 0.5) * 2,
+        vy: Math.random() * 2 + 1,
+        radius: Math.random() * 3 + 1,
+        color: colors[Math.floor(Math.random() * 3)],
+        life: 200
+      });
+    }
+
+    function startParticles() {
+      setInterval(createParticle, 300); // Increased interval to 300ms for optimization
+      animateParticles();
+    }
+
+    function animateParticles() {
+      pctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+      particles.forEach((particle, index) => {
+        pctx.beginPath();
+        pctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        pctx.fillStyle = particle.color;
+        pctx.fill();
+
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.life--;
+
+        if (particle.life <= 0 || particle.y > particleCanvas.height) {
+          particles.splice(index, 1);
+        }
+      });
+      requestAnimationFrame(animateParticles);
+    }
+  </script>
 </body>
 </html>
